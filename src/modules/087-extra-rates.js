@@ -1,0 +1,14 @@
+/* ===== extra rates ===== */
+Object.assign(QRD,{fill:450,fin:95,ply:130,back:30,lam:55,hinge:90,handle:150,chan:450,rod:350,carp:110,kerb:260});
+Object.assign(QRL,{fill:['Soil / murum filling','₹/m³'],fin:['Floor finish (paver / tile etc.)','₹/sq.ft'],ply:['Plywood 18 mm (BWP)','₹/sq.ft'],back:['Back panel 6 mm','₹/sq.ft'],lam:['Laminate + labour on face','₹/sq.ft'],hinge:['Hinge (soft-close)','₹/no'],handle:['Handle','₹/no'],chan:['Drawer channel set','₹/set'],rod:['Hanging rod','₹/no'],carp:['Carpenter labour','₹/sq.ft'],kerb:['Kerb / edge','₹/ft']});
+QDR=Object.assign({},QRD,QDR);Object.keys(QRD).forEach(k=>{if(QDR[k]==null)QDR[k]=QRD[k]});
+/* qBoqHtml: include custom rows a.x=[name,qty,unit,key] and fill */
+const qBoqHtml0=qBoqHtml;
+qBoqHtml=function(a){if(!a)return'';const R=QDR;a._fill=a.fill||0;const keep=a.det;const x=(a.x||[]).filter(r=>r[1]>0.001);
+ const base=qBoqHtml0(Object.assign({},a,{exc:a.exc||0}));if(!x.length&&!a.fill)return base;
+ /* recompute totals including extras by re-building */
+ const mat=[['Cement',a.cem,'bag',R.cem],['Sand / M-sand',a.sand,'cft',R.sand],['Jelly 20 mm',a.jel,'cft',R.jel],['TMT steel',a.stl,'kg',R.stl],['Bricks',a.brk,'nos',R.brk]].filter(r=>r[1]>0.001);
+ const dir=[['Soil / murum filling',a.fill,'m³',R.fill],['Excavation',a.exc,'m³',R.exc],['Shuttering',a.shu,'sq.ft',R.shu],['Waterproofing',a.wpf,'sq.ft',R.wpf],['Floor finish / tiles',a.tile,'sq.ft',(a.finKey?R[a.finKey]:R.tile)],['Painting',a.paint,'sq.ft',R.paint],['MS gate',a.gate,'sq.ft',R.gate]].filter(r=>r[1]>0.001).concat(x.map(r=>[r[0],r[1],r[2],R[r[3]]]));
+ const m=mat.reduce((s,r)=>s+r[1]*r[3],0),d=dir.reduce((s,r)=>s+r[1]*r[3],0),lab=m*R.lab/100,sub=m+d+lab,ct=sub*R.cont/100,tot=sub+ct;
+ const row=r=>'<tr><td>'+E(r[0])+'</td><td class="r">'+(r[2]==='nos'||r[2]==='bag'||r[2]==='no'||r[2]==='set'?Math.ceil(r[1]-1e-9):f1(r[1],1))+' '+r[2]+'</td><td class="r">'+f1(r[3],0)+'</td><td class="r"><b>'+f1(r[1]*r[3],0)+'</b></td></tr>';
+ return '<div id="qd_boqbox"><b>📋 Material quantity & cost estimate</b><div class="sc"><table><tr><th>Item</th><th class="r">Qty</th><th class="r">Rate ₹</th><th class="r">Amount ₹</th></tr>'+mat.map(row).join('')+dir.map(row).join('')+(m>0?'<tr><td>Labour ('+R.lab+'% of cement / sand / jelly / steel / brick)</td><td></td><td></td><td class="r">'+f1(lab,0)+'</td></tr>':'')+'<tr><td>Contingency ('+R.cont+'%)</td><td></td><td></td><td class="r">'+f1(ct,0)+'</td></tr><tr style="background:#eef2f1"><td><b>TOTAL (approx)</b></td><td></td><td></td><td class="r"><b style="font-size:16px">₹ '+f1(tot,0)+'</b></td></tr></table></div><div class="mu" style="margin-top:6px">'+a.det.map(r=>E(r[0])+': '+E(r[1])).join(' · ')+'</div><div class="mu" style="margin-top:4px">மதிப்பீடு மட்டும் – நடைமுறை விலை, வேலைப்பாடு, எடை வித்தியாசம் இருக்கலாம்.</div></div>'};

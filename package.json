@@ -1,0 +1,21 @@
+{
+  "name": "nachiyar-site-accounts-fullstack",
+  "version": "276.0.0",
+  "private": true,
+  "description": "Nachiyar Site & Accounts – frontend (plain JS) + Node backend (REST + live updates, JSON-file storage, no dependencies)",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
+    "start": "node scripts/build.js && node server/index.js",
+    "server": "node server/index.js",
+    "local": "node scripts/build.js && node scripts/serve.js",
+    "test": "node test/api.test.js"
+  },
+  "dependencies": {
+    "scripts": "^0.1.0"
+  }
+}

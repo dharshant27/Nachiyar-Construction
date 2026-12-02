@@ -1,0 +1,1 @@
+{ "liveServer.settings.root": "/dist", "files.exclude": { "dist": false }, "editor.wordWrap": "off", "files.eol": "\n", "editor.formatOnSave": false, "search.exclude": { "reference": true, "dist": true } }

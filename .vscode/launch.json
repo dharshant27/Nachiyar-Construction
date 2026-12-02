@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Run server (Node)", "type": "node", "request": "launch", "program": "${workspaceFolder}/scripts/serve.js", "preLaunchTask": "build" },
+    { "name": "Open app in Chrome", "type": "chrome", "request": "launch", "url": "http://localhost:5173", "webRoot": "${workspaceFolder}" }
+  ],
+  "compounds": [ { "name": "Server + Chrome", "configurations": ["Run server (Node)", "Open app in Chrome"] } ]
+}
